@@ -62,7 +62,8 @@ pipeline {
             steps {
                 dir('mcp-client') {
                     withSonarQubeEnv('SonarQube') {
-                        sh "mvn -B sonar:sonar -Dsonar.projectKey=${SONAR_PROJECT_KEY}"
+                        //sh "mvn -B sonar:sonar -Dsonar.projectKey=${SONAR_PROJECT_KEY}"
+                        sh "mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:3.9.1.2184:sonar -Dsonar.projectKey=${SONAR_PROJECT_KEY}"
                     }
                 }
             }
